@@ -1,0 +1,240 @@
+export type TrueBossTheme = {
+  primary: string;
+  accent: string;
+  danger: string;
+  numberColors: Record<number, string>;
+  panel: string;
+  panelStrong: string;
+  text: string;
+  muted: string;
+  grid: string;
+  fontFamily: string;
+};
+
+const MODERN_NUMBER_COLORS: Record<number, string> = {
+  1: "#60a5fa",
+  2: "#4ade80",
+  3: "#fb7185",
+  4: "#c084fc",
+  5: "#f87171",
+  6: "#2dd4bf",
+  7: "#f8fafc",
+  8: "#94a3b8",
+  9: "#a78bfa",
+  10: "#fbbf24",
+};
+
+const CLASSIC_NUMBER_COLORS: Record<number, string> = {
+  1: "#0000ff",
+  2: "#008000",
+  3: "#ff0000",
+  4: "#000080",
+  5: "#800000",
+  6: "#008080",
+  7: "#000000",
+  8: "#808080",
+  9: "#800080",
+  10: "#008000",
+};
+
+export const TRUE_BOSS_ACTION_LABELS: Record<string, string> = {
+  idle: "COUNTDOWN ACTIVE",
+  charging: "TARGET ACQUIRED",
+  dashing: "DASH IN PROGRESS",
+  scrambling: "NUMBER MATRIX BREACH",
+};
+
+const THEMES: Record<string, TrueBossTheme> = {
+  modern: {
+    primary: "#a78bfa",
+    accent: "#22d3ee",
+    danger: "#fb7185",
+    numberColors: MODERN_NUMBER_COLORS,
+    panel: "rgba(16, 10, 31, .94)",
+    panelStrong: "rgba(35, 19, 65, .98)",
+    text: "#f5f3ff",
+    muted: "#c4b5fd",
+    grid: "rgba(167, 139, 250, .2)",
+    fontFamily: "system-ui, sans-serif",
+  },
+  classic: {
+    primary: "#000080",
+    accent: "#00a000",
+    danger: "#800000",
+    numberColors: CLASSIC_NUMBER_COLORS,
+    panel: "rgba(192, 192, 192, .98)",
+    panelStrong: "rgba(0, 0, 128, .98)",
+    text: "#000000",
+    muted: "#303030",
+    grid: "rgba(0, 0, 128, .22)",
+    fontFamily: "Courier, monospace",
+  },
+  google: {
+    primary: "#4285f4",
+    accent: "#34a853",
+    danger: "#ea4335",
+    numberColors: {
+      1: "#4285f4",
+      2: "#34a853",
+      3: "#ea4335",
+      4: "#fbbc05",
+      5: "#8b5cf6",
+      6: "#14b8a6",
+      7: "#ec4899",
+      8: "#6366f1",
+      9: "#a855f7",
+      10: "#fbbc05",
+    },
+    panel: "rgba(32, 33, 36, .96)",
+    panelStrong: "rgba(66, 133, 244, .98)",
+    text: "#ffffff",
+    muted: "#bdc1c6",
+    grid: "rgba(138, 180, 248, .24)",
+    fontFamily: "Arial, sans-serif",
+  },
+  oneshot: {
+    primary: "#facc15",
+    accent: "#c084fc",
+    danger: "#f97316",
+    numberColors: {
+      1: "#fef08a",
+      2: "#fde047",
+      3: "#facc15",
+      4: "#fbbf24",
+      5: "#fb923c",
+      6: "#f97316",
+      7: "#f0abfc",
+      8: "#e879f9",
+      9: "#d8b4fe",
+      10: "#ffffff",
+    },
+    panel: "rgba(20, 12, 2, .96)",
+    panelStrong: "rgba(92, 54, 5, .98)",
+    text: "#fff7c2",
+    muted: "#facc15",
+    grid: "rgba(250, 204, 21, .24)",
+    fontFamily: "monospace",
+  },
+  mlg: {
+    primary: "#22c55e",
+    accent: "#facc15",
+    danger: "#ef4444",
+    numberColors: {
+      1: "#2563eb",
+      2: "#16a34a",
+      3: "#dc2626",
+      4: "#7c3aed",
+      5: "#b91c1c",
+      6: "#0f766e",
+      7: "#111827",
+      8: "#4b5563",
+      9: "#facc15",
+      10: "#22c55e",
+    },
+    panel: "rgba(0, 0, 0, .95)",
+    panelStrong: "rgba(20, 83, 45, .98)",
+    text: "#f0fdf4",
+    muted: "#86efac",
+    grid: "rgba(34, 197, 94, .24)",
+    fontFamily: "Impact, Arial Black, sans-serif",
+  },
+  weathergirl: {
+    primary: "#93c5fd",
+    accent: "#67e8f9",
+    danger: "#fda4af",
+    numberColors: {
+      1: "#1d4ed8",
+      2: "#15803d",
+      3: "#b91c1c",
+      4: "#3730a3",
+      5: "#991b1b",
+      6: "#0f766e",
+      7: "#172554",
+      8: "#475569",
+      9: "#4338ca",
+      10: "#0369a1",
+    },
+    panel: "rgba(30, 58, 95, .94)",
+    panelStrong: "rgba(37, 99, 235, .96)",
+    text: "#eff6ff",
+    muted: "#bfdbfe",
+    grid: "rgba(147, 197, 253, .28)",
+    fontFamily: "Arial, sans-serif",
+  },
+  spokenfor: {
+    primary: "#f9a8d4",
+    accent: "#fb7185",
+    danger: "#be123c",
+    numberColors: {
+      1: "#2563eb",
+      2: "#16a34a",
+      3: "#dc2626",
+      4: "#7e22ce",
+      5: "#9f1239",
+      6: "#0f766e",
+      7: "#18181b",
+      8: "#52525b",
+      9: "#db2777",
+      10: "#e11d48",
+    },
+    panel: "rgba(80, 10, 50, .94)",
+    panelStrong: "rgba(157, 23, 77, .96)",
+    text: "#fff1f2",
+    muted: "#fbcfe8",
+    grid: "rgba(249, 168, 212, .24)",
+    fontFamily: '"Comic Sans MS", "Marker Felt", cursive',
+  },
+  skatingrease: {
+    primary: "#00ff00",
+    accent: "#ff1493",
+    danger: "#ff1493",
+    numberColors: {
+      1: "#00ff00",
+      2: "#7cfc00",
+      3: "#ff1493",
+      4: "#00ffff",
+      5: "#ff69b4",
+      6: "#39ff14",
+      7: "#ffffff",
+      8: "#d1d5db",
+      9: "#ff1493",
+      10: "#00ff00",
+    },
+    panel: "rgba(0, 0, 0, .96)",
+    panelStrong: "rgba(20, 90, 20, .98)",
+    text: "#ffffff",
+    muted: "#00ff00",
+    grid: "rgba(0, 255, 0, .25)",
+    fontFamily: "Arial, sans-serif",
+  },
+  nullscapes: {
+    primary: "#ffffff",
+    accent: "#64748b",
+    danger: "#cbd5e1",
+    numberColors: {
+      1: "#93c5fd",
+      2: "#86efac",
+      3: "#fca5a5",
+      4: "#c4b5fd",
+      5: "#f87171",
+      6: "#5eead4",
+      7: "#ffffff",
+      8: "#94a3b8",
+      9: "#ffffff",
+      10: "#e2e8f0",
+    },
+    panel: "rgba(5, 8, 15, .97)",
+    panelStrong: "rgba(30, 41, 59, .98)",
+    text: "#f8fafc",
+    muted: "#94a3b8",
+    grid: "rgba(255, 255, 255, .2)",
+    fontFamily: "monospace",
+  },
+};
+
+export function getTrueBossTheme(artStyle: string): TrueBossTheme {
+  const baseStyle = artStyle.includes("-inverted")
+    ? artStyle.split("-inverted")[0]
+    : artStyle;
+  return THEMES[baseStyle] || THEMES.modern;
+}

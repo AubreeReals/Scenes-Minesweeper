@@ -1,0 +1,870 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom CSS for the art styles */
+
+/* Comic Sans font class */
+.font-comic-sans {
+  font-family: "Comic Sans MS", cursive, sans-serif;
+}
+
+/* Special effects for ONESHOT theme */
+.oneshot-bg {
+  position: relative;
+  background-color: black;
+}
+
+.oneshot-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(circle at center, rgba(128, 0, 128, 0.2) 0%, transparent 70%);
+  z-index: -1;
+}
+
+/* Particle animation for ONESHOT */
+@keyframes float {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  50% { opacity: 0.5; }
+  100% { transform: translateY(-20px) translateX(10px); opacity: 0; }
+}
+
+.oneshot-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background-color: #444;
+  border-radius: 50%;
+  animation: float 8s infinite ease-out;
+}
+
+/* MLG Hitmarker Animation */
+.hitmarker-animation {
+  animation: hitmarker-flash 0.5s ease-out;
+}
+
+@keyframes hitmarker-flash {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+/* Rain Animation for Weathergirl Theme */
+@keyframes rainfall-straight {
+  0% {
+    top: -20px;
+    opacity: 0.8;
+  }
+  100% {
+    top: 100vh;
+    opacity: 0;
+  }
+}
+
+@keyframes rainfall-left {
+  0% {
+    top: -20px;
+    opacity: 0.8;
+    transform: translateX(0) rotate(-20deg);
+  }
+  100% {
+    top: 100vh;
+    opacity: 0;
+    transform: translateX(-30px) rotate(-20deg);
+  }
+}
+
+@keyframes rainfall-right {
+  0% {
+    top: -20px;
+    opacity: 0.8;
+    transform: translateX(0) rotate(20deg);
+  }
+  100% {
+    top: 100vh;
+    opacity: 0;
+    transform: translateX(30px) rotate(20deg);
+  }
+}
+
+@keyframes water-splash {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+/* Water ripple animations - concentric circles like throwing a rock into water */
+@keyframes water-ripple-container {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes water-ripple-1 {
+  0% {
+    width: 10px;
+    height: 10px;
+    opacity: 0.8;
+  }
+  100% {
+    width: 60px;
+    height: 60px;
+    opacity: 0;
+  }
+}
+
+@keyframes water-ripple-2 {
+  0% {
+    width: 10px;
+    height: 10px;
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  100% {
+    width: 90px;
+    height: 90px;
+    opacity: 0;
+  }
+}
+
+@keyframes water-ripple-3 {
+  0% {
+    width: 10px;
+    height: 10px;
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.5;
+  }
+  100% {
+    width: 120px;
+    height: 120px;
+    opacity: 0;
+  }
+}
+
+@keyframes lyric-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Letter jambling animations for lyrics */
+@keyframes letter-jamble-0 {
+  0%, 90%, 100% { transform: translateX(0px) translateY(0px); }
+  45% { transform: translateX(1px) translateY(-0.5px); }
+}
+
+@keyframes letter-jamble-1 {
+  0%, 85%, 100% { transform: translateX(0px) translateY(0px); }
+  42% { transform: translateX(-0.8px) translateY(0.8px); }
+}
+
+@keyframes letter-jamble-2 {
+  0%, 88%, 100% { transform: translateX(0px) translateY(0px); }
+  44% { transform: translateX(0.5px) translateY(1px); }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+  }
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+}
+
+canvas {
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Windows 98 desktop + Minesweeper chrome                                   */
+/* -------------------------------------------------------------------------- */
+
+.classic-desktop-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  font-family: "MS Sans Serif", Tahoma, sans-serif;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.12) 25%, transparent 25%) 0 0 / 8px 8px,
+    linear-gradient(315deg, rgba(0, 0, 128, 0.08) 25%, transparent 25%) 0 0 / 8px 8px,
+    #008080;
+}
+
+.classic-desktop-icons {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 18px 12px;
+}
+
+.classic-desktop-icon {
+  width: 74px;
+  min-height: 72px;
+  padding: 3px;
+  color: #fff;
+  border: 1px solid transparent;
+  text-shadow: 1px 1px #000;
+  font-size: 11px;
+  cursor: default;
+}
+
+.classic-desktop-icon:focus-visible,
+.classic-desktop-icon:hover {
+  background: rgba(0, 0, 128, 0.35);
+  border: 1px dotted #fff;
+  outline: none;
+}
+
+.classic-desktop-icon-art {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 29px;
+}
+
+.classic-desktop-icon-label {
+  display: block;
+  line-height: 14px;
+  margin-top: 4px;
+}
+
+.classic-desktop-computer {
+  display: block;
+  width: 32px;
+  height: 23px;
+  position: relative;
+  background: #c0c0c0;
+  border: 2px solid #000;
+  box-shadow: inset 2px 2px #fff, inset -2px -2px #808080;
+}
+
+.classic-desktop-computer::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  background: #000080;
+  border: 1px solid #fff;
+}
+
+.classic-desktop-computer::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 4px;
+  left: 7px;
+  bottom: -7px;
+  background: #c0c0c0;
+  border: 1px solid #000;
+  box-shadow: 2px 3px 0 -1px #808080;
+}
+
+.classic-desktop-computer span {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  right: 5px;
+  bottom: 4px;
+  background: #00ff00;
+  z-index: 1;
+}
+
+.classic-desktop-bin {
+  display: block;
+  width: 23px;
+  height: 28px;
+  position: relative;
+  background: repeating-linear-gradient(90deg, #c0c0c0 0 4px, #808080 4px 5px);
+  border: 2px solid #000;
+  box-shadow: inset 2px 0 #fff, inset -2px 0 #404040;
+}
+
+.classic-desktop-bin::before {
+  content: "";
+  position: absolute;
+  width: 27px;
+  height: 4px;
+  top: -6px;
+  left: -4px;
+  background: #c0c0c0;
+  border: 1px solid #000;
+  box-shadow: inset 1px 1px #fff;
+}
+
+.classic-desktop-mine,
+.classic-taskbar-mine {
+  color: #000;
+  font-family: Arial, sans-serif;
+  text-shadow: 1px 1px #fff;
+}
+
+.classic-taskbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 4px;
+  background: #c0c0c0;
+  border-top: 2px solid #fff;
+  box-shadow: inset 0 1px #dfdfdf;
+  color: #000;
+  font-size: 12px;
+}
+
+.classic-start-button,
+.classic-taskbar-app {
+  height: 27px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px 2px 5px;
+  color: #000;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;
+  font-size: 12px;
+}
+
+.classic-start-button:active,
+.classic-start-button.is-pressed,
+.classic-taskbar-app:active {
+  border-color: #404040 #fff #fff #404040;
+  padding: 3px 7px 1px 6px;
+}
+
+.classic-windows-mark {
+  display: grid;
+  grid-template-columns: repeat(2, 7px);
+  gap: 1px;
+  transform: skewY(-8deg);
+}
+
+.classic-windows-mark i {
+  display: block;
+  height: 7px;
+  background: #008080;
+  border: 1px solid #000080;
+}
+
+.classic-windows-mark i:nth-child(2) { background: #ff0000; }
+.classic-windows-mark i:nth-child(3) { background: #00a000; }
+.classic-windows-mark i:nth-child(4) { background: #ffff00; }
+
+.classic-taskbar-divider {
+  height: 26px;
+  width: 2px;
+  border-left: 1px solid #808080;
+  border-right: 1px solid #fff;
+}
+
+.classic-taskbar-app {
+  min-width: 152px;
+  justify-content: flex-start;
+  font-weight: bold;
+}
+
+.classic-taskbar-tray {
+  height: 25px;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+}
+
+.classic-tray-speaker {
+  font-size: 15px;
+  transform: rotate(180deg);
+}
+
+.classic-start-menu {
+  position: absolute;
+  left: 4px;
+  bottom: 37px;
+  z-index: 30;
+  display: flex;
+  width: 218px;
+  min-height: 250px;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;
+  box-shadow: 2px 2px #000;
+}
+
+.classic-start-rail {
+  width: 28px;
+  padding: 8px 4px;
+  display: flex;
+  align-items: flex-end;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  background: #808080;
+  color: #fff;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.classic-start-items {
+  flex: 1;
+  padding: 6px 4px;
+}
+
+.classic-start-items button {
+  width: 100%;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 8px;
+  color: #000;
+  text-align: left;
+  font-size: 12px;
+}
+
+.classic-start-items button:hover {
+  color: #fff;
+  background: #000080;
+}
+
+.classic-menu-icon {
+  width: 19px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.classic-menu-arrow {
+  margin-left: auto;
+  font-size: 10px;
+}
+
+.classic-menu-separator {
+  height: 1px;
+  margin: 4px 2px;
+  border-top: 1px solid #808080;
+  border-bottom: 1px solid #fff;
+}
+
+.classic-desktop-bin.is-full::after {
+  content: "✹";
+  position: absolute;
+  inset: 7px 0 auto;
+  color: #000;
+  text-align: center;
+  font-size: 14px;
+}
+
+.classic-desktop-notepad {
+  display: inline-flex;
+  width: 24px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  color: #000080;
+  background: #fff;
+  border: 2px solid #000;
+  font-size: 18px;
+  box-shadow: inset 2px 2px #d0d0d0;
+}
+
+.classic-mini-window {
+  position: absolute;
+  left: 170px;
+  top: 90px;
+  z-index: 20;
+  width: 250px;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;
+  box-shadow: 3px 3px #000;
+}
+
+.classic-mini-window-title {
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 3px 2px 6px;
+  color: #fff;
+  background: linear-gradient(90deg, #000080, #1084d0);
+  font-size: 11px;
+}
+
+.classic-mini-window-title button {
+  width: 17px;
+  height: 16px;
+  padding: 0;
+  color: #000;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;
+  font-weight: bold;
+  line-height: 11px;
+}
+
+.classic-mini-window-body {
+  min-height: 104px;
+  padding: 12px;
+  color: #000;
+  font-size: 12px;
+}
+
+.classic-mini-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px;
+}
+
+.classic-mini-folder {
+  width: 18px;
+  height: 13px;
+  display: inline-block;
+  background: #f5c542;
+  border: 1px solid #805f00;
+}
+
+.classic-mini-window-body textarea {
+  width: 100%;
+  min-height: 90px;
+  resize: none;
+  color: #000;
+  background: #fff;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  font: 12px "MS Sans Serif", Tahoma, sans-serif;
+}
+
+.classic-control-panel {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.classic-control-panel button,
+.classic-shutdown-copy button {
+  padding: 5px;
+  color: #000;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;
+}
+
+.classic-shutdown-copy {
+  text-align: center;
+}
+
+.classic-easter-egg {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #000;
+}
+
+.classic-easter-egg video {
+  width: 100vw;
+  height: 100vh;
+  object-fit: contain;
+  background: #000;
+}
+
+.classic-easter-egg.is-crashed {
+  cursor: none;
+}
+
+.classic-game-window {
+  width: fit-content;
+  max-width: calc(100vw - 24px);
+  padding: 0 !important;
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;
+  box-shadow: 2px 2px rgba(0, 0, 0, 0.55);
+  background: #c0c0c0;
+}
+
+.classic-title-bar {
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 3px;
+  color: #fff;
+  background: linear-gradient(90deg, #000080, #1084d0);
+  cursor: default;
+  user-select: none;
+}
+
+.classic-title-bar button {
+  width: 20px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: #000;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;
+  font: 700 11px/1 Arial, sans-serif;
+}
+
+.classic-title-bar button:hover {
+  background: #d8d8d8;
+}
+
+.classic-game-content {
+  padding: 7px;
+  border: 1px solid;
+  border-color: #808080 #fff #fff #808080;
+}
+
+.classic-menu-bar {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 3px;
+  color: #000;
+  background: #c0c0c0;
+  font-size: 12px;
+}
+
+.classic-menu-bar button {
+  padding: 2px 7px;
+}
+
+.classic-menu-bar button:hover {
+  color: #fff;
+  background: #000080;
+}
+
+.classic-meta-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+  color: #000;
+}
+
+.classic-meta-row select {
+  max-width: 180px;
+  height: 22px;
+  padding: 1px 3px;
+  color: #000;
+  background: #fff;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  border-radius: 0;
+  font: 11px "MS Sans Serif", Tahoma, sans-serif;
+}
+
+.classic-status {
+  color: #000 !important;
+  font-family: "MS Sans Serif", Tahoma, sans-serif;
+}
+
+.classic-control-strip {
+  padding: 5px;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+}
+
+.classic-digital {
+  min-width: 48px;
+  height: 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+  color: #ff0000;
+  background: #000;
+  border: 1px solid #808080;
+  font: 700 21px/1 "Courier New", monospace;
+  letter-spacing: 0;
+  text-shadow: 0 0 1px #ff0000;
+}
+
+.classic-reset-button {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px !important;
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;
+  background: #c0c0c0;
+}
+
+.classic-reset-button:active {
+  border-color: #404040 #fff #fff #404040;
+  padding: 3px 1px 1px 3px !important;
+}
+
+.classic-face {
+  width: 20px;
+  height: 20px;
+  position: relative;
+  border: 1px solid #000;
+  border-radius: 50%;
+  background: #ffff00;
+}
+
+.classic-face::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 4px;
+  width: 3px;
+  height: 3px;
+  background: #000;
+  box-shadow: 8px 0 #000;
+}
+
+.classic-face::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  bottom: 4px;
+  width: 8px;
+  height: 4px;
+  border-bottom: 2px solid #000;
+  border-radius: 50%;
+}
+
+.classic-face[data-expression="surprised"]::after {
+  width: 4px;
+  height: 5px;
+  left: 7px;
+  bottom: 3px;
+  border: 1px solid #000;
+  border-radius: 50%;
+}
+
+.classic-face[data-expression="dead"]::before {
+  width: 4px;
+  height: 1px;
+  top: 6px;
+  left: 3px;
+  transform: rotate(45deg);
+  box-shadow: 8px 0 #000;
+}
+
+.classic-face[data-expression="dead"]::after {
+  width: 8px;
+  left: 5px;
+  bottom: 4px;
+  border-top: 2px solid #000;
+  border-bottom: 0;
+}
+
+.classic-flag {
+  width: 14px;
+  height: 15px;
+  position: relative;
+  display: block;
+}
+
+.classic-flag::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 1px;
+  width: 10px;
+  height: 8px;
+  background: #f00;
+  clip-path: polygon(0 0, 100% 35%, 0 100%);
+}
+
+.classic-flag::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 1px;
+  width: 2px;
+  height: 13px;
+  background: #000;
+  box-shadow: -2px 12px 0 1px #000;
+}
+
+.classic-mine-mark {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  display: block;
+  color: #000;
+  font-size: 14px;
+  line-height: 14px;
+  font-family: Arial, sans-serif;
+}
+
+.classic-mine-mark::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: #000;
+}
